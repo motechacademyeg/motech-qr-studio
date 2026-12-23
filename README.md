@@ -74,6 +74,8 @@ MIT.
 
 Issues مرحّب بيها، وشغّل `node --test` قبل أي Pull Request.
 
+**كل الأدوات في مكان واحد:** [بوابة أدوات مو تك](https://motechacademyeg.github.io/motech-tools/)
+
 ---
 
 جزء من [برنامج أدوات مو تك](https://github.com/motechacademyeg) — أدوات مجانية مفتوحة المصدر للمحتوى العربي.
