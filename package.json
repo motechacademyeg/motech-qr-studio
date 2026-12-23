@@ -1,0 +1,13 @@
+{
+  "name": "motech-qr-studio",
+  "version": "1.0.0",
+  "description": "Arabic-first QR code generator written from the ISO/IEC 18004 tables — links, WiFi and vCards, PNG and SVG, no dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Mo Tech",
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 8080"
+  },
+  "files": ["index.html", "app.js", "qr.js", "README.md", "README.en.md", "LICENSE"]
+}

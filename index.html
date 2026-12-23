@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولّد QR — مو تك</title>
+<meta name="description" content="مولّد أكواد QR عربي: روابط، واي فاي، وجهات اتصال. PNG و SVG، بدون تسجيل وبدون إنترنت.">
+<style>
+  :root { --bg:#0d1117; --panel:#161b22; --panel-2:#1c2330; --line:#2b3444; --text:#e6edf3;
+    --muted:#93a1b5; --accent:#3fd0a0; --accent-ink:#04140f; --danger:#f0837b; --radius:14px; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#f2f4f7; --panel:#fff; --panel-2:#eef1f5; --line:#d7dee7; --text:#12181f;
+      --muted:#5b6878; --accent:#0f8f6b; --accent-ink:#fff; --danger:#b42318; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); line-height:1.6;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif; }
+  header.top { padding:18px 18px 4px; max-width:1120px; margin:0 auto; }
+  .brand { display:flex; align-items:flex-start; gap:10px; }
+  .mark { width:34px; height:34px; border-radius:10px; background:var(--accent); color:var(--accent-ink);
+    display:grid; place-items:center; font-weight:800; flex:none; }
+  h1 { font-size:1.2rem; margin:0; }
+  .tagline { color:var(--muted); margin:5px 0 0; font-size:.9rem; }
+  main { max-width:1120px; margin:0 auto; padding:10px 18px 40px; display:grid;
+    grid-template-columns:minmax(320px,420px) 1fr; gap:16px; align-items:start; }
+  @media (max-width:900px) { main { grid-template-columns:1fr; } }
+  main > div { min-width:0; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:14px; min-width:0; }
+  .card + .card { margin-top:12px; }
+  h2 { font-size:.92rem; margin:0 0 10px; }
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+  .tab { border:1px solid var(--line); background:var(--panel-2); color:var(--muted); padding:6px 12px;
+    border-radius:999px; cursor:pointer; font:inherit; font-size:.82rem; }
+  .tab[aria-selected="true"] { background:var(--accent); color:var(--accent-ink); border-color:transparent; font-weight:700; }
+  .field { display:flex; flex-direction:column; gap:4px; margin-bottom:9px; }
+  .field > label { font-size:.82rem; font-weight:600; }
+  input[type="text"], input[type="url"], input[type="email"], textarea, select {
+    background:var(--panel-2); color:var(--text); border:1px solid var(--line); border-radius:9px;
+    padding:8px 10px; font:inherit; font-size:16px; width:100%; }
+  textarea { resize:vertical; min-height:70px; font-size:.92rem; }
+  input[type="color"] { width:100%; height:36px; background:var(--panel-2); border:1px solid var(--line);
+    border-radius:9px; padding:3px; cursor:pointer; }
+  input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible {
+    outline:2px solid var(--accent); outline-offset:2px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+  .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:6px; }
+  button.primary, button.ghost { font:inherit; font-weight:700; border-radius:9px; cursor:pointer;
+    border:1px solid transparent; padding:9px 14px; font-size:.9rem; }
+  button.primary { background:var(--accent); color:var(--accent-ink); }
+  button.ghost { background:transparent; color:var(--text); border-color:var(--line); }
+  button.ghost:hover { border-color:var(--accent); }
+  .hint { color:var(--muted); font-size:.76rem; }
+  .error { color:var(--danger); font-size:.82rem; margin:8px 0 0; }
+  .stage { background:var(--panel-2); border-radius:10px; padding:14px; display:grid; place-items:center; }
+  canvas { width:100%; max-width:340px; height:auto; border-radius:8px; background:#fff; }
+  .info { margin-top:10px; font-size:.8rem; color:var(--muted); text-align:center; }
+  footer.bottom { text-align:center; color:var(--muted); font-size:.76rem; padding:0 18px 24px; }
+  footer.bottom a { color:var(--muted); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">م</div>
+    <div>
+      <h1>مولّد QR</h1>
+      <p class="tagline">كود QR لرابط أو شبكة واي فاي أو جهة اتصال — بينزل PNG أو SVG، وحجمه بيتحسب على قد المحتوى. الكود بيتبني جوه المتصفح من غير أي مكتبة.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div>
+    <div class="card">
+      <h2>المحتوى</h2>
+      <div class="tabs" id="tabs">
+        <button type="button" class="tab" data-mode="text" aria-selected="true">رابط أو نص</button>
+        <button type="button" class="tab" data-mode="wifi" aria-selected="false">واي فاي</button>
+        <button type="button" class="tab" data-mode="vcard" aria-selected="false">جهة اتصال</button>
+        <button type="button" class="tab" data-mode="whatsapp" aria-selected="false">واتساب</button>
+      </div>
+
+      <div data-panel="text">
+        <div class="field">
+          <label for="text-value">الرابط أو النص</label>
+          <textarea id="text-value" placeholder="https://motechacademyeg.github.io">https://motechacademyeg.github.io</textarea>
+        </div>
+      </div>
+
+      <div data-panel="wifi" hidden>
+        <div class="field">
+          <label for="wifi-ssid">اسم الشبكة</label>
+          <input id="wifi-ssid" type="text" placeholder="MoTech">
+        </div>
+        <div class="field">
+          <label for="wifi-pass">كلمة السر</label>
+          <input id="wifi-pass" type="text" placeholder="••••••••">
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="wifi-security">نوع الحماية</label>
+            <select id="wifi-security">
+              <option value="WPA" selected>WPA/WPA2</option>
+              <option value="WEP">WEP</option>
+              <option value="nopass">مفتوحة</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="wifi-hidden">شبكة مخفية</label>
+            <select id="wifi-hidden">
+              <option value="no" selected>لا</option>
+              <option value="yes">نعم</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div data-panel="vcard" hidden>
+        <div class="row">
+          <div class="field">
+            <label for="card-name">الاسم</label>
+            <input id="card-name" type="text" placeholder="محمد أحمد">
+          </div>
+          <div class="field">
+            <label for="card-org">الشركة</label>
+            <input id="card-org" type="text" placeholder="مو تك">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="card-phone">الموبايل</label>
+            <input id="card-phone" type="text" dir="ltr" placeholder="+201220730161">
+          </div>
+          <div class="field">
+            <label for="card-email">البريد</label>
+            <input id="card-email" type="email" dir="ltr" placeholder="name@example.com">
+          </div>
+        </div>
+        <div class="field">
+          <label for="card-url">الموقع</label>
+          <input id="card-url" type="url" dir="ltr" placeholder="https://motechacademyeg.github.io">
+        </div>
+      </div>
+
+      <div data-panel="whatsapp" hidden>
+        <div class="field">
+          <label for="wa-number">رقم الواتساب (بكود الدولة)</label>
+          <input id="wa-number" type="text" dir="ltr" placeholder="201220730161">
+        </div>
+        <div class="field">
+          <label for="wa-message">رسالة جاهزة (اختياري)</label>
+          <input id="wa-message" type="text" placeholder="عايز أعرف أكتر عن الأكاديمية">
+        </div>
+      </div>
+
+      <p class="error" id="error" hidden></p>
+    </div>
+
+    <div class="card">
+      <h2>الشكل</h2>
+      <div class="row">
+        <div class="field">
+          <label for="level">مستوى التصحيح</label>
+          <select id="level">
+            <option value="L">L — ٧٪</option>
+            <option value="M" selected>M — ١٥٪</option>
+            <option value="Q">Q — ٢٥٪</option>
+            <option value="H">H — ٣٠٪</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="margin">الهامش الأبيض</label>
+          <select id="margin">
+            <option value="2">صغير</option>
+            <option value="4" selected>عادي</option>
+            <option value="6">كبير</option>
+          </select>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="dark">لون الكود</label>
+          <input id="dark" type="color" value="#0d1117">
+        </div>
+        <div class="field">
+          <label for="light">الخلفية</label>
+          <input id="light" type="color" value="#ffffff">
+        </div>
+        <div class="field">
+          <label for="scale">حجم PNG</label>
+          <select id="scale">
+            <option value="6">صغير</option>
+            <option value="10" selected>متوسط</option>
+            <option value="16">كبير للطباعة</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="primary" id="png">نزّل PNG</button>
+        <button type="button" class="ghost" id="svg">نزّل SVG</button>
+        <button type="button" class="ghost" id="copy">انسخ المحتوى</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>الكود</h2>
+    <div class="stage">
+      <canvas id="canvas" width="300" height="300" aria-label="كود QR"></canvas>
+    </div>
+    <p class="info" id="info"></p>
+  </div>
+</main>
+
+<footer class="bottom">
+  أداة مجانية من مو تك · الكود بيتولّد على جهازك، مفيش رفع ولا تتبّع · <a href="https://github.com/motechacademyeg/motech-qr-studio" dir="ltr">GitHub</a>
+</footer>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
